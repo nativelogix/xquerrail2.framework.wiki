@@ -13,3 +13,14 @@ Run ```gulp``` to create a new dist (including running all tests)
 Run ```gulp clean``` to delete dist directory  
 Run ```gulp update-xqy``` to create a new dist (but excludes all tests)  
 Run ```gulp watch-update-xqy``` to watch changes in *.xqy files and update them in dist  
+
+### Instructions for release  
+Execute ```gulp``` to generate /dist  
+Update .gitignore to include /dist  
+```git push```  
+```git tag -a v{version} -m "Release {version}"```  
+```git push --tags```  
+```gulp bump``` to increase version  
+Update .gitignore to exclude /dist  
+```gulp clean```  
+```git push```  
