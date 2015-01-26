@@ -2,12 +2,12 @@ In the most basic terms a controller takes information from an incoming request 
 
 ##Configuring your first controller
 
-Creating a controller is starts by creating a file in your `/application/controller/` directory.  The filename must match the convention `{controller-name}-controller.xqy`.  Also how you define your module namespace is very important as it must start with your application @namespace, followed by `/controller/` and finally the name of your controller (ex. `/app/controller/countryCodes`.  
+Creating a controller is starts by creating a file in your `/application/controllers/` directory.  The filename must match the convention `{controller-name}-controller.xqy`.  Also how you define your module namespace is very important as it must start with your application @namespace, followed by `/controllers/` and finally the name of your controller (ex. `/app/controllers/countryCodes`.  
 
 ```xquery
-(:/app/controller/countries-controller.xqy:)
+(:/app/controllers/countries-controller.xqy:)
 (:Module Namespace Header:)
-module namespace controller = "http://my-application-namespace/controller/my-controller-name";
+module namespace controller = "http://my-application-namespace/controllers/my-controller-name";
 ...
 (:Any libraries:)
 ...
@@ -21,7 +21,7 @@ Your first controller will require a few imports to ensure all request/responses
 ```xquery
 xquery version "1.0-ml";
 (:Define your namespace and controller name:)
-module namespace controller = "http://myapp/demo/controller/my-controller-name";
+module namespace controller = "http://myapp/demo/controllers/my-controller-name";
 (:Required Imports:)
 import module namespace request = "http://xquerrail.com/request"
     at "/_framework/request.xqy";
@@ -55,7 +55,7 @@ A response is simply anything you return from your controller actions.  A basic 
 
 ```xquery 
 /hello/world.xml?name=Bob
-module namespace hello = "http://myapplication/controller/hello";
+module namespace hello = "http://myapplication/controllers/hello";
 declare function hello:world() {
   <hello>{request:param("name")}</hello>
 };
@@ -100,7 +100,7 @@ restriction to what you pass in.
 `response:flush()` - Just outputs the response map. The response map uses the keys defined in the response library and adds a special key to distinguish the output from a simple map.
 
 ###Context Functions
-`response:set-controller($name)` - This call does not change the controller or invoke the controller, it only makes the rendering(engine) switch the context to that controller.  Useful if delegating responsiblity to another controllers view logic.
+`response:set-controller($name)` - This call does not change the controller or invoke the controller, it only makes the rendering(engine) switch the context to that controller.  Useful if delegating responsibility to another controllers view logic.
 
 `response:set-action($name)` - same as controller but again only changes the name of the context response's action.
 
