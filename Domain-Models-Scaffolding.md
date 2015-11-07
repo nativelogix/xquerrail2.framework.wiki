@@ -180,7 +180,7 @@ Fields provide the context for many features in the XQuerrail Scaffolding.  The 
     <tr>
     <td>**@type**</td>
     <td>Required</td>
-    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerail-Type-System]] </td>
+    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerrail-Type-System]] </td>
   </tr>
     <tr>
     <td>**@label**</td>
@@ -405,7 +405,7 @@ The basic example of a controller is as follows:
 ```
 
 ###Controller Dynamic Scaffolding
-Once the controller is defined, your controller inherits all of the functionalities defined in the base model.  This includes all features for CRUD operations, search and dynamic scaffolding features. The following are the list of scaffolded features provided by the base controller, which drives all dynamic features.  As noted in [[Controllers|Controllers]], XQuerrail handles 2 separate concerns, the REST Context and the UI context.  Both follow have unique patterns but share the same common goal between them.  For example, if you are **creating** an model, the REST resource will do a PUT operation, vs the UI context will first initiate a **new** operation.  
+Once the controller is defined, your controller inherits all of the functionalities defined in the base model.  This includes all features for CRUD operations, search and dynamic scaffolding features. The following are the list of scaffolded features provided by the base controller, which drives all dynamic features.  As noted in [[Controller|Controller]], XQuerrail handles 2 separate concerns, the REST Context and the UI context.  Both follow have unique patterns but share the same common goal between them.  For example, if you are **creating** an model, the REST resource will do a PUT operation, vs the UI context will first initiate a **new** operation.  
 
 ###Actions
 
