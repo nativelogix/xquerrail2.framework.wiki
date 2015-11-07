@@ -180,12 +180,12 @@ Fields provide the context for many features in the XQuerrail Scaffolding.  The 
     <tr>
     <td>**@type**</td>
     <td>Required</td>
-    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerail-Type-System]] </td>
+    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerrail-Type-System]] </td>
   </tr>
     <tr>
     <td>**@label**</td>
     <td>Required</td>
-    <td>Is the human readable name used to rerpesent the field.  The `@label` attribute is used in the user interface as the html:label and column headings</td>
+    <td>Is the human readable name used to represent the field.  The `@label` attribute is used in the user interface as the html:label and column headings</td>
   </tr>
   <tr><td colspan=3>**Optional Attributes:**</td></tr>
 <tr>
