@@ -180,7 +180,7 @@ Fields provide the context for many features in the XQuerrail Scaffolding.  The 
     <tr>
     <td>**@type**</td>
     <td>Required</td>
-    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerrail-Type-System]] </td>
+    <td>Is the underlying type of the element. See [[XQuerrail Type System|XQuerail-Type-System]] </td>
   </tr>
     <tr>
     <td>**@label**</td>
