@@ -122,7 +122,7 @@ The following outlines the configuration for the ml-security interceptor in `/_c
 </config>
 ```
 
-In the configuration the defined scopes point to various uri contexts and either return a `<allow-role>` or `<deny-role>` element. The first scope `scope context="demo:default:login">` allows the anonymous user access to login, but denies access to any currently loggedin user. The second scope `<scope context="demo:logout:*">...` allows any authenticated user to logout, but not to the `anonymous` role. And finally, the last scope `<scope context="*">
+In the configuration the defined scopes point to various uri contexts and either return a `<allow-role>` or `<deny-role>` element. The first scope `scope context="demo:default:login">` allows the anonymous user access to login, but denies access to any currently logged in user. The second scope `<scope context="demo:logout:*">...` allows any authenticated user to logout, but not to the `anonymous` role. And finally, the last scope `<scope context="*">
   <deny-role>anonymous</deny-role>
 </scope>` denies access to all other scopes by using the **"*" scope which means everything. 
 
@@ -134,15 +134,15 @@ In the configuration the defined scopes point to various uri contexts and either
 Implementing a custom interceptor is done by creating a library module in the `/_framework/interceptor/` directory using the following naming convention : `interceptor.{name}.xqy`.  Once the module is created you will need to implement the interceptor pattern functions required by your custom interceptor.  The following is the basic outline of implementing a custom logger interceptor: 
 
 ```xquery
-(:/_framework/interceptors/interceptor.logger.xqy:)
+(:/main/interceptors/interceptor.logger.xqy:)
 xquery version "1.0-ml";
 
 (:Must define the interceptor module in the interceptor namespace:)
 module namespace custom = "http://xquerrail.com/interceptor";
 
-import module namespace interceptor = "http://xquerrail.com/interceptor" at "/_framework/interceptor.xqy";
-import module namespace request = "http://xquerrail.com/request" at "/_framework/request.xqy";
-import module namespace config  = "http://xquerrail.com/config"  at "/_framework/config.xqy";
+import module namespace interceptor = "http://xquerrail.com/interceptor" at "{$framework-location}/_framework/interceptor.xqy";
+import module namespace request = "http://xquerrail.com/request" at "{framework-location}/_framework/request.xqy";
+import module namespace config  = "http://xquerrail.com/config"  at "{framework-location}/_framework/config.xqy";
 
 (:Implement the name function:)   
 declare function custom:name()
@@ -167,8 +167,7 @@ declare function custom:before-request() as map:map {
 (:Implements the after-request function and returns the request(map:map):)
 declare function custom:after-request(
    $request,
-   $response,
-   $configuration as element()
+   $configuration as element()?
 ) as map:map {
   let $init := request:initialize($request)
     let $context := interceptor:get-context()
@@ -216,6 +215,7 @@ In your  `/_framework/config.xml` you will define your `<interceptor>` configura
 <interceptor 
     name="logger" 
     resource="/_config/logger.xml"
+    url="/main/interceptors/interceptor.logger.xqy"
     before-request="true" 
     after-request="true" 
     before-response="true" 
@@ -236,4 +236,4 @@ In your `/_config/logger.xml` file you will define the scopes for which your int
 
 ```
 
-You will also note that our custom logger interceptor defines a configuration `<default-level/>` and within each scope defines a override scope element called `<level/>`. This allows the developer to define custom parameters that can be used to pass additional information to be used by your custom. interceptor.
+You will also note that our custom logger interceptor defines a configuration `<default-level/>` and within each scope defines a override scope element called `<level/>`. This allows the developer to define custom parameters that can be used to pass additional information to be used by your custom interceptor.
