@@ -71,28 +71,28 @@ The following example shows the configuration for the `ml-security` and `compres
    <th>Description</th>
  </tr>
  <tr>
- <td>**@name**</td>
+ <td>@name</td>
  <td>The name of the interceptor file.  XQuerrail will use the same name to find the interceptor module in the `/_framework/interceptor/` directory</td>
  </tr> 
   <tr>
- <td>**@resource**</td>
+ <td>@resource</td>
  <td>Determines the configuration resource used to configure the interceptor.  Typically you will want to use the global `/_config/` directory.</td>
  </tr> 
   <tr>
- <td>**@before-request**</td>
- <td>When **"true"**, determines that the interceptor will be called **before** the request.</td>
+ <td>@before-request</td>
+ <td>When <b>"true"</b>, determines that the interceptor will be called <b>before</b> the request.</td>
  </tr>
   <tr>
- <td>**@after-request**</td>
- <td>When **"true"**, determines that the interceptor will be called **after** the request.</td>
+ <td>@after-request</td>
+ <td>When <b>"true"</b>, determines that the interceptor will be called <b>after</b> the request.</td>
  </tr>
    <tr>
- <td>**@before-response**</td>
- <td>When **"true"**, determines that the interceptor will be called **before** the response.</td>
+ <td>@before-response</td>
+ <td>When <b>"true"</b>, determines that the interceptor will be called <b>before</b> the response.</td>
  </tr>
  <tr>
-   <td>**@before-response**</td>
-   <td>When **"true"**, determines that the interceptor will be called **after** the response.</td>
+   <td>@before-response</td>
+   <td>When <b>"true"</b>, determines that the interceptor will be called <b>after</b> the response.</td>
  </tr>
 </table>
 
