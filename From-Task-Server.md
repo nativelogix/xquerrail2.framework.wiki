@@ -1,5 +1,6 @@
-To execute XQuerrail APIs from the task server use domain:spawn-function instead of xdmp:spawn-function.  
-domain:spawn-function has the same function signature as xdmp:function
+To execute XQuerrail APIs from the task server use ```domain:spawn-function``` instead of ```xdmp:spawn-function```.  
+```domain:spawn-function``` has the same function signature.  
+This function will be able to use XQuerrail cache from the task server.  
 
 Example:  
 ```xquery
