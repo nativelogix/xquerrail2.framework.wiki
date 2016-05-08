@@ -3,6 +3,8 @@
 
 `Other Extensions`
 
+###Model Extensions
+
 ###Controller Extensions
 
 Controller Extensions support the ability to extend or override the actions defined in the base-controller. Once an extension is created, all of the dynamically managed controllers can support that method.  This is useful, when implementing custom import/export or supporting new features in your base controller, without modifying the XQuerrail framework directly.  There are 2 primary choices when extending the controller.  Overriding the base controller globally or extending the base controller with new functions.  The logic for the extensions are handled by the dispatcher in the following precedence:
@@ -62,4 +64,8 @@ declare function extension:my-custom-function() {
 
 (:Override an controller action or use :)
 ```
+
+###Domain Extensions
+
+###Engine Extensions
 
