@@ -2,7 +2,7 @@ dispatcher.web.xqy [1] has been modified so it can be invoke from Xcc
 
 Dispatcher can now be invoked from QConsole:
 
-```
+```xquery
 xquery version "1.0-ml";
 import module namespace request = "http://xquerrail.com/request" at "/main/_framework/request.xqy";
 import module namespace domain = "http://xquerrail.com/domain" at "/main/_framework/domain.xqy";
